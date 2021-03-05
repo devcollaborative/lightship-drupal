@@ -9,6 +9,8 @@ const gulp = require('gulp');
 const sass = require('gulp-sass');
 // Create sass sourcemaps.
 const sourcemaps = require('gulp-sourcemaps');
+// Adds vendor prefixes to CSS rules.
+const autoprefixer = require('gulp-autoprefixer');
 // Delete generated files when needed.
 const del = require('del');
 // Run a list of tasks in order.
@@ -27,6 +29,7 @@ gulp.task('sass', () => gulp.src('sass/**/*.scss')
   }))
   .pipe(sourcemaps.init())
   .pipe(sass({ outputStyle: style })) // Converts Sass to CSS with gulp-sass.
+  .pipe(autoprefixer())
   // .pipe(sourcemaps.write())
   .pipe(gulp.dest('css')));
 
