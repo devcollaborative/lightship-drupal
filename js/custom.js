@@ -8,9 +8,9 @@
 (function ($, Drupal, drupalSettings) {
   'use strict';
   Drupal.behaviors.lightship = {
-    attach(context, settings) {
+    attach: function (context, settings) {
       // Scripts go here.
     }
   };
-// eslint-disable-next-line no-undef
+  // eslint-disable-next-line no-undef
 })(jQuery, Drupal, drupalSettings);
