@@ -10,16 +10,6 @@
  */
 function lightship_preprocess_html(&$variables) {
   // Add node id and type as a class.
-  // Add x-ua-compatibility tags.
-  $x_ua_compatible = [
-    '#tag' => 'meta',
-    '#attributes' => [
-      'http-equiv' => 'x-ua-compatible',
-      'content' => 'ie=11',
-    ],
-  ];
-  $variables['page']['#attached']['html_head'][] = [$x_ua_compatible, 'x-ua-compatible'];
-
   $request = \Drupal::request();
   $node = ($request->attributes->get('_route') == 'entity.node.canonical'
             ? $request->attributes->get('node')
