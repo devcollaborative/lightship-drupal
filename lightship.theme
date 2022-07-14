@@ -9,7 +9,7 @@
  * Implements template_preprocess_HOOK() for the HTML template.
  */
 function lightship_preprocess_html(&$variables) {
-
+  // Add node id and type as a class.
   // Add x-ua-compatibility tags.
   $x_ua_compatible = [
     '#tag' => 'meta',
@@ -20,15 +20,14 @@ function lightship_preprocess_html(&$variables) {
   ];
   $variables['page']['#attached']['html_head'][] = [$x_ua_compatible, 'x-ua-compatible'];
 
-  // Add node id as a class.
   $request = \Drupal::request();
   $node = ($request->attributes->get('_route') == 'entity.node.canonical'
             ? $request->attributes->get('node')
             : NULL
           );
-
   if ($node) {
     $variables['attributes']['class'][] = 'page-node-' . $node->id();
+    $variables['attributes']['class'][] = 'page-node-type-' . $node->bundle();
   }
 
   /* Add information about presence of sidebars.
