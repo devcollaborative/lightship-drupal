@@ -44,6 +44,6 @@ function lightship_preprocess_node(&$variables) {
   // Add node type and view mode as classes.
   $type = $variables['elements']['#node']->bundle();
   $view_mode = $variables['elements']['#view_mode'];
-  $variables['attributes']['class'][] = "node-type-$type";
-  $variables['attributes']['class'][] = "node-view-mode-$view_mode";
+  $variables['attributes']['class'][] = "node--type--$type";
+  $variables['attributes']['class'][] = "node--view-mode--$view_mode";
 }
