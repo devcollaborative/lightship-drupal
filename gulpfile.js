@@ -6,7 +6,7 @@
 // https://css-tricks.com/gulp-for-beginners/
 const gulp = require('gulp');
 // Requires the gulp-sass plugin.
-const sass = require('gulp-sass');
+const sass = require('gulp-sass')(require('sass'));
 // Create sass sourcemaps.
 const sourcemaps = require('gulp-sourcemaps');
 // Adds vendor prefixes to CSS rules.
@@ -28,7 +28,7 @@ gulp.task('sass', () => gulp.src('sass/**/*.scss')
     this.emit('end');
   }))
   .pipe(sourcemaps.init())
-  .pipe(sass({ outputStyle: style })) // Converts Sass to CSS with gulp-sass.
+  .pipe(sass.sync({ outputStyle: style })) // Converts Sass to CSS with gulp-sass.
   .pipe(autoprefixer())
   // .pipe(sourcemaps.write())
   .pipe(gulp.dest('css')));

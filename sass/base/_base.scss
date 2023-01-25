@@ -1,5 +1,7 @@
 // Base HTML Styles
 
+@use "sass:math";
+
 * {
   -webkit-box-sizing: border-box;
   -moz-box-sizing: border-box;
@@ -10,7 +12,7 @@
 
 html {
   min-height: 100%;
-  font-size: 100% * ($base-font-size / 16);
+  font-size: 100% * math.div($base-font-size, 16);
   line-height: $base-line-height;
 
   -webkit-font-smoothing: antialiased;
