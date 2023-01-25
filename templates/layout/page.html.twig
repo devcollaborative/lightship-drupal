@@ -45,7 +45,7 @@
 #}
 <div class="layout-container">
 
-  <header role="banner" id="header">
+  <header role="banner" id="header" class="site-header">
     {% if page.leaderboard|render %}
       <div id="leaderboard">
         {{ page.leaderboard }}
@@ -57,13 +57,13 @@
   </header>
 
   {% if page.main_menu or page.secondary_menu %}
-    <nav id="navigation" class="menu{% if main_menu %} with-primary{% endif %}{% if secondary_menu %} with-secondary{% endif %}">
+    <nav id="navigation" class="menu{% if main_menu %} with-primary{% endif %}{% if secondary_menu %} with-secondary{% endif %} site-navigation">
       {{ page.main_menu }}
       {{ page.secondary_menu }}
     </nav>{#  /#navigation #}
   {% endif %}
 
-  <main id="content" role="main">
+  <main id="content" role="main" class="site-main">
 
     {% if page.hero|render %}
       <div id="hero">
@@ -98,7 +98,7 @@
   </main>
 
   {% if page.footer %}
-    <footer role="contentinfo" id="footer">
+    <footer role="contentinfo" id="footer" class="site-footer">
         {{ page.footer }}
     </footer>
   {% endif %}
