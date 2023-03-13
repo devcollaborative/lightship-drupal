@@ -1,23 +1,24 @@
 // Compile Sass
 
 
-// Base Mixins
-@import "base/mixins";
+// Abstracts/Helpers - helpers that don't output CSS
+@import "abstracts/functions";
+@import "abstracts/mixins";
+@import "abstracts/accessibility";
 
-// Base Variables
-@import "base/variables/breakpoints";
-@import "base/variables/colors";
-@import "base/variables/debugging";
-@import "base/variables/fonts";
-@import "base/variables/units";
+// Variables - global variables, also don't output CSS
+@import "abstracts/variables/breakpoints";
+@import "abstracts/variables/colors";
+@import "abstracts/variables/debugging";
+@import "abstracts/variables/typography";
+@import "abstracts/variables/units";
 
-// Base Styles
-@import "base/accessibility";
+// Base - styles used throughout the entire site
 @import "base/base";
 @import "base/typography";
+@import "base/accessibility";
 
 // Styles
-@import "styles/admin";
 @import "styles/layout";
 
 // Component Styles
@@ -25,4 +26,5 @@
 @import "styles/regions/footer";
 
 // Other
+@import "admin";
 @import "print";

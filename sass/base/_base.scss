@@ -3,11 +3,7 @@
 @use "sass:math";
 
 * {
-  -webkit-box-sizing: border-box;
-  -moz-box-sizing: border-box;
   box-sizing: border-box;
-
-  -ms-box-sizing: border-box;
 }
 
 html {
@@ -18,6 +14,21 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+// 1. Inherit theme styles.
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; // 1
+  font-size: inherit; // 1
+  line-height: $base-line-height; // 1
 }
 
 img,

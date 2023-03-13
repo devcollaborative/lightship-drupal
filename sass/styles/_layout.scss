@@ -4,17 +4,15 @@
 
 .container {
   max-width: $max-page-width;
-  margin: 0 auto;
+  margin: 0 $page-margin;
   // outline: $debug-orange;
+
+  @media (min-width: $desktop) {
+    margin: 0 auto;
+  }
 }
 
 .region {
   padding: $vertical-spacing 0;
   outline: $debug-blue;
-}
-
-@media (max-width: $desktop) {
-  .container {
-    margin: 0 $page-margin;
-  }
 }
