@@ -28,7 +28,7 @@ gulp.task('sass', () => gulp.src('sass/**/*.scss')
   .pipe(sourcemaps.init())
   .pipe(sass.sync({ outputStyle: style }))
   .pipe(autoprefixer())
-  // .pipe(sourcemaps.write())
+  .pipe(sourcemaps.write('./'))
   .pipe(gulp.dest('css')));
 
 // Clean up existing compiled files.
