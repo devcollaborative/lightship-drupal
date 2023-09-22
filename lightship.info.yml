@@ -8,6 +8,9 @@ libraries:
   - lightship/global-styling
   - lightship/global-scripts
 
+ckeditor5-stylesheets:
+  - css/ckeditor.css
+
 regions:
   leaderboard: Leaderboard
   header: Header
