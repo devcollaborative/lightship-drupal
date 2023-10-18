@@ -3,9 +3,9 @@
 }
 
 .container {
-  max-width: $max-page-width;
+  max-width: $page-width;
   margin: 0 $page-margin;
-  // outline: $debug-orange;
+  outline: $debug-orange;
 
   @media (min-width: $desktop) {
     margin: 0 auto;
