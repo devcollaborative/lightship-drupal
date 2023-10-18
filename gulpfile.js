@@ -5,16 +5,24 @@
 
 // https://css-tricks.com/gulp-for-beginners/
 const gulp = require('gulp');
+
 // Converts Sass to CSS, using Dart sass compiler.
 const sass = require('gulp-sass')(require('sass'));
+
 // Create sass sourcemaps.
 const sourcemaps = require('gulp-sourcemaps');
+
 // Adds vendor prefixes to CSS rules.
 const autoprefixer = require('gulp-autoprefixer');
+
 // Delete generated files when needed.
 const del = require('del');
-// Used to catch errors and continue build
+
+// Used to catch errors and continue build.
 const plumber = require('gulp-plumber');
+
+// Build svg-sprite to make referencing SVG icons easier.
+const svgSprite = require('gulp-svg-sprite');
 
 // Used to set whether CSS format is compressed or expanded when compiled.
 let style = 'compressed';
@@ -37,14 +45,31 @@ gulp.task('clean:css', (done) => {
   done();
 });
 
+// Compile sass to css.
+gulp.task('svg', () => gulp.src('svg-sprite/svg/*.svg')
+  .pipe(svgSprite({
+    transform: ['svgo'],
+    mode: {
+      stack: {
+        dest: './',           // output sprite file in same directory
+        sprite: 'sprite.svg', // name of sprite
+        example: true,        // generate html file showing all icons
+        bust: false,
+      },
+    }
+  }))
+  .pipe(gulp.dest('svg-sprite'))
+);
+
 // Watch sass files & rebuild on any changes.
 gulp.task('watch', () => {
   gulp.watch('sass/**/*.scss', gulp.series('sass'));
+  gulp.watch('icons/sprite/**/*.svg', gulp.series('svg'));
 });
 
 // One time build process.
 gulp.task('build', (done) => {
-  gulp.series('clean:css', 'sass')(done);
+  gulp.series('clean:css', 'svg', 'sass')(done);
 });
 
 // One time build process, unminified CSS.
