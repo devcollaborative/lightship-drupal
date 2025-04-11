@@ -2,7 +2,7 @@
 ///
 /// @param {String} $name File name of svg from svg-sprite
 @mixin icon($name) {
-  background-image: url("../svg-sprite/sprite.svg##{$name}");
+  background-image: url("../sprite/sprite.svg##{$name}");
   background-repeat: no-repeat;
   background-position: 50% 50%;
 }
@@ -13,7 +13,7 @@
 /// @param {String} $name
 /// @param {Color} $color
 @mixin icon-mask($name, $color: currentColor) {
-  mask-image: url("../svg-sprite/sprite.svg##{$name}");
+  mask-image: url("../sprite/sprite.svg##{$name}");
   mask-repeat: no-repeat;
   mask-position: 50% 50%;
   background-color: #{$color};

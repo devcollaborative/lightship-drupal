@@ -1,10 +1,4 @@
 // Abstracts/Helpers/Variables - helpers that don't output CSS
-@import "abstracts/colors";
-@import "abstracts/debugging";
-@import "abstracts/typography";
-@import "abstracts/functions";
-@import "abstracts/units";
-@import "abstracts/mixins";
-@import "abstracts/accessibility";
+@use "abstracts";
 
 // CKEditor Specific Styles

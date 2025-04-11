@@ -2,6 +2,7 @@
  * @file
  * Global accessibility styles.
  */
+@use "../abstracts" as *;
 
 // Default focus styles
 :is(a, button, input, textarea, select, summary) {

@@ -1,5 +1,7 @@
+@use "../abstracts" as *;
+
 .layout-container {
-  margin: (2 * $vertical-spacing) 0;
+  margin: calc(2 * $vertical-spacing) 0;
 }
 
 .container {

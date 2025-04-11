@@ -14,6 +14,6 @@
 
 // Rem conversion
 // Convert pixel values to rem.
-@function rem($pixels, $context: $base-font-size) {
+@function rem-calc($pixels, $context: $base-font-size) {
   @return math.div($pixels, $context) * 1rem;
 }
