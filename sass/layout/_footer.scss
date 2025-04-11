@@ -1,2 +1,14 @@
 // Footer
 @use "../abstracts" as *;
+
+.site-footer {
+  background-color: #eaeaea;
+  padding-left: $page-margin;
+  padding-right: $page-margin;
+
+  .region {
+    max-width: $page-width-wide;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

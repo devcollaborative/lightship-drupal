@@ -1,4 +1,9 @@
 // Mixins
+@use "./colors" as *;
+@use "./debugging" as *;
+@use "./typography" as *;
+@use "./functions" as *;
+@use "./units" as *;
 
 // Preferred version of clearfix
 @mixin clearfix {
@@ -9,16 +14,32 @@
   }
 }
 
-// Centers a block level element, requires width
-@mixin center-block {
-  display: block;
-  margin-right: auto;
-  margin-left: auto;
-}
-
 // Vertical align, all browsers http://zerosixthree.se/vertical-align-anything-with-just-3-lines-of-css/
 @mixin vertical-align($position: relative) {
   position: $position;
   top: 50%;
   transform: translateY(-50%);
 }
+
+@mixin button {
+  display: inline-block;
+  padding: .25em .5em;
+  border: 1px solid var(--btn-bg, #F37143);
+  background-color: var(--btn-bg, #F37143);
+  color: var(--btn-color, $white);
+  text-decoration: none;
+  transition: all .2s;
+  cursor: pointer;
+
+  &:hover, &:active, &:focus {
+    color: var(--btn-hover-color, $black);
+    background-color: var(--btn-hover-background, var(--btn-bg));
+    border-color: var(--btn-border, var(--btn-bg));
+  }
+}
+
+@mixin button-blue {
+  --btn-bg: darkblue;
+  --btn-color: #{$white};
+}
+

@@ -1,20 +1,24 @@
 @use "../abstracts" as *;
 
-.layout-container {
-  margin: calc(2 * $vertical-spacing) 0;
+body {
+  --page-width: #{$page-width}; // used to set main content width, override on specific pages if needed
+  --page-header-margin: #{rem-calc(60)};
+  --page-footer-margin: #{rem-calc(60)};
 }
 
-.container {
-  max-width: $page-width;
-  margin: 0 $page-margin;
+.site-main {
+  margin: var(--page-header-margin) auto var(--page-footer-margin) auto;
+  padding-left: $page-margin;
+  padding-right: $page-margin;
   outline: $debug-orange;
-
-  @media (min-width: $desktop) {
-    margin: 0 auto;
-  }
 }
 
 .region {
-  padding: $vertical-spacing 0;
   outline: $debug-blue;
+}
+
+.region-content,
+.region-help {
+  max-width: var(--page-width);
+  margin: 0 auto;
 }

@@ -4,6 +4,8 @@
 // ** Use REMs for sizes and spacing.
 // ** Use EMs for media queries.
 
+@use "./functions" as *;
+
 // Mobile-First Breakpoints - uses bp-em to convert pixels to ems
 $mobile: bp-em(679);
 $tablet: bp-em(680);
@@ -18,7 +20,6 @@ $page-width-wide: rem-calc(1100);
 
 // Margins / Gutters - rems are ideal to use
 $page-margin: rem-calc(20);
-$page-margin-wide: rem-calc(40);
 
 // Spacing values - rems are ideal to use
 $vertical-spacing: rem-calc(16);

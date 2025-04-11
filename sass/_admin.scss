@@ -1,9 +1,5 @@
 // Small administrative fixes
-
-// Adding underline under admin menu items
-ul.tabs {
-  border-bottom: 1px solid #ccc;
-}
+@use "./abstracts" as *;
 
 // Fixing contextual link dropdowns if overriden in theme
 ul.contextual-links li {
@@ -12,12 +8,41 @@ ul.contextual-links li {
   float: none !important;
 }
 
-.contextual-links a {
-  color: #000 !important;
+body[data-gin-accent] .site-main {
+  margin-top: 0;
+}
 
-  &:hover {
-    text-decoration: underline !important;
-    color: #000 !important;
+.region-highlighted {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  margin-bottom: var(--page-header-margin);
+  padding: $page-margin;
+  background-color: #f4f4f4;
+  transform: translateX(-50%);
+
+  .block {
+    max-width: var(--page-width);
+    margin: 0 auto;
+  }
+}
+
+.block-local-tasks-block {
+  ul:not(.contextual-links) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    gap: 1em;
+
+    a {
+      color: $black;
+      text-decoration: none;
+
+      &:hover, &:active, &:focus {
+        text-decoration: underline;
+      }
+    }
   }
 }
 
@@ -26,6 +51,12 @@ ul.contextual-links li {
 .menu-item--collapsed {
   list-style-type: none;
   list-style-image: none;
+}
+
+div[data-drupal-messages] {
+  background-color: #eaeaea;
+  padding: 1em;
+  margin: 2em 0;
 }
 
 // Adding visible styling to unpublished nodes

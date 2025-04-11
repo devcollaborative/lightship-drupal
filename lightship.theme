@@ -19,22 +19,6 @@ function lightship_preprocess_html(&$variables) {
     $variables['attributes']['class'][] = 'page-node-' . $node->id();
     $variables['attributes']['class'][] = 'page-node-type-' . $node->bundle();
   }
-
-  /* Add information about presence of sidebars.
-  .sidebar-first.sidebar-second means class for two sidebars. */
-
-  $has_first_sidebar = !empty($variables['page']['sidebar_first']);
-  $has_second_sidebar = !empty($variables['page']['sidebar_second']);
-
-  if ($has_first_sidebar) {
-    $variables['attributes']['class'][] = 'layout-sidebar-first';
-  }
-  elseif ($has_second_sidebar) {
-    $variables['attributes']['class'][] = 'layout-sidebar-second';
-  }
-  else {
-    $variables['attributes']['class'][] = 'layout-no-sidebars';
-  }
 }
 
 /**

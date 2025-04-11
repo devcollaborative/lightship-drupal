@@ -1,7 +1,12 @@
+// Abstracts
+// ----------
+// Variables, mixins, functions, and helpers that are used throughout the site.
+// These should not output any CSS.
+
 @forward "accessibility";
 @forward "colors";
 @forward "debugging";
+@forward "typography";
 @forward "functions";
 @forward "mixins";
-@forward "typography";
 @forward "units";

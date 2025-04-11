@@ -1,9 +1,12 @@
 // Compile Sass
 
-// Abstracts/Helpers/Variables - helpers that don't output CSS
+// Abstracts
+// ----------
+// Variables, mixins, functions, and helpers that are used throughout the site.
+// These should not output any CSS.
 @use 'abstracts';
 
-// Base - styles used throughout the entire site
+// Base styles used throughout the site
 @use 'base';
 
 // Layout / Regions

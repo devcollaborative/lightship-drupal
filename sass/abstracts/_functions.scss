@@ -1,5 +1,6 @@
 // Functions
 @use "sass:math";
+@use "./typography" as *;
 
 // Px to Em mixin
 // Ems for breakpoints, using browser context font size

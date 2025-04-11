@@ -1,6 +1,7 @@
-// Base HTML Styles
+// ---------------------------------------
+// Base html element styles
+// ---------------------------------------
 @use "../abstracts" as *;
-
 @use "sass:math";
 
 * {
@@ -19,25 +20,102 @@ html {
 
 body {
   margin: 0;
-}
-
-// 1. Inherit theme styles.
-button,
-input,
-optgroup,
-select,
-textarea {
-  font-family: inherit; // 1
-  font-size: inherit; // 1
-  line-height: $base-line-height; // 1
+  overflow-x: clip; // Prevent horizontal scroll
 }
 
 img,
 picture,
 object,
 figure,
-input,
 svg {
   max-width: 100%;
   height: auto;
+}
+
+hr {
+
+}
+
+blockquote {
+
+}
+
+figure {
+  margin: 2em 0;
+}
+
+figcaption {
+  font-size: .95em;
+}
+
+// ---------------------------------------
+// Menus
+// ---------------------------------------
+ul.menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+// ---------------------------------------
+// CKEditor alignment classes
+// ---------------------------------------
+.align-right,
+.align-left {
+  margin-top: .5em;
+  margin-bottom: 1em;
+
+  @media (max-width: $tablet-plus) {
+    float: none; // remove float on smaller screens
+    margin: 0 auto;
+  }
+
+  figure {
+    margin: 0 auto;
+  }
+}
+
+.align-left {
+  margin-right: 1em;
+
+  @media (max-width: $tablet-plus) {
+    margin-right: 0; // remove margin when float is removed
+  }
+}
+
+.align-right {
+  margin-left: 1em;
+
+  @media (max-width: $tablet-plus) {
+    margin-left: 0; // remove margin when float is removed
+  }
+}
+
+.align-center {
+  margin-bottom: 1em;
+
+  figure {
+    display: table; // makes sure caption is centered too
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+// ---------------------------------------
+// Media
+// ---------------------------------------
+.media--type-image img {
+  width: 100%;
+}
+
+// Video Embeds
+.media-oembed-content {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16/9;
+  background-color: #cbcbcb; // color to display while loading
 }

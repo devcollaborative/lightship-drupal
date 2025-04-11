@@ -34,8 +34,6 @@
  * - page.highlighted: Items for the highlighted content region.
  * - page.help: Dynamic help text, mostly for admin pages.
  * - page.content: The main content of the current page.
- * - page.sidebar_first: Items for the first sidebar.
- * - page.sidebar_second: Items for the second sidebar.
  * - page.footer: Items for the footer region.
  * - page.breadcrumb: Items for the breadcrumb region.
  *
@@ -43,64 +41,44 @@
  * @see html.html.twig
  */
 #}
-<div class="layout-container">
 
-  <header role="banner" id="header" class="site-header">
-    {% if page.leaderboard|render %}
-      <div id="leaderboard">
-        {{ page.leaderboard }}
-      </div>
-    {% endif %}
-
-    {{ page.header }}
-
-  </header>
-
-  {% if page.main_menu or page.secondary_menu %}
-    <nav id="navigation" class="menu{% if main_menu %} with-primary{% endif %}{% if secondary_menu %} with-secondary{% endif %} site-navigation">
-      {{ page.main_menu }}
-      {{ page.secondary_menu }}
-    </nav>{#  /#navigation #}
+<header class="site-header">
+  {% if page.leaderboard|render %}
+    <div class="site-leaderboard">
+      {{ page.leaderboard }}
+    </div>
   {% endif %}
 
-  <main id="content" role="main" class="site-main">
+  {{ page.header }}
+</header>
 
-    {% if page.hero|render %}
-      <div id="hero">
-        {{ page.hero }}
-      </div>
-    {% endif %}
+{% if page.main_menu or page.secondary_menu %}
+  <nav class="site-navigation">
+    {{ page.main_menu }}
+    {{ page.secondary_menu }}
+  </nav>
+{% endif %}
 
-      <a id="main-content" tabindex="-1"></a>{# link is in html.html.twig #}
-
-      {{ page.breadcrumb }}
-
-      {{ page.highlighted }}
-
-      {{ page.help }}
-
-      <div class="layout-content">
-        {{ page.content }}
-      </div>{# /.layout-content #}
-
-      {% if page.sidebar_first %}
-        <aside class="layout-sidebar-first" role="complementary">
-          {{ page.sidebar_first }}
-        </aside>
-      {% endif %}
-
-      {% if page.sidebar_second %}
-        <aside class="layout-sidebar-second" role="complementary">
-          {{ page.sidebar_second }}
-        </aside>
-      {% endif %}
-
-  </main>
-
-  {% if page.footer %}
-    <footer role="contentinfo" id="footer" class="site-footer">
-        {{ page.footer }}
-    </footer>
+<main id="content" class="site-main">
+  {% if page.hero|render %}
+    <div id="hero">
+      {{ page.hero }}
+    </div>
   {% endif %}
 
-</div>{# /.layout-container #}
+  <a id="main-content" tabindex="-1"></a>{# link is in html.html.twig #}
+
+  {{ page.breadcrumb }}
+
+  {{ page.highlighted }}
+
+  {{ page.help }}
+
+  {{ page.content }}
+</main>
+
+{% if page.footer %}
+  <footer class="site-footer">
+      {{ page.footer }}
+  </footer>
+{% endif %}
