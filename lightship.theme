@@ -30,6 +30,13 @@ function lightship_preprocess_html(&$variables) {
     $variables['attributes']['class'][] = 'page-taxonomy-term-' . $term->id();
     $variables['attributes']['class'][] = 'page-taxonomy-term-type-' . $term->bundle();
   }
+
+  // Add SVG sprite to the page.
+  $icons = file_get_contents(\Drupal::theme()->getActiveTheme()->getPath() . '/sprite/sprite.svg');
+  $variables['page_bottom']['icons'] = array(
+    '#type' => 'inline_template',
+    '#template' => '<span class="hidden">' . $icons . '</span>',
+  );
 }
 
 /**

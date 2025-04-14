@@ -45,11 +45,16 @@ export function svg() {
     .pipe(svgSprite({
       transform: ['svgo'],
       mode: {
-        stack: {
+        symbol: {
           dest: './',           // output sprite file in same directory
+          prefix: ".icon--%s",  // Prefix for CSS selectors
+          dimensions: "-dims",  // Suffix for dimension CSS selectors
           sprite: 'sprite.svg', // name of sprite
           example: false,       // generate html file showing all icons
           bust: false,
+          render: {
+            scss: true,
+          }
         },
       }
     }))

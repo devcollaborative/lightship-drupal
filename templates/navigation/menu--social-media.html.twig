@@ -1,0 +1,77 @@
+{#
+/**
+ * @file
+ * Theme override to display a menu.
+ *
+ * Available variables:
+ * - menu_name: The machine name of the menu.
+ * - items: A nested list of menu items. Each menu item contains:
+ *   - attributes: HTML attributes for the menu item.
+ *   - below: The menu item child items.
+ *   - title: The menu link title.
+ *   - url: The menu link url, instance of \Drupal\Core\Url
+ *   - localized_options: Menu link localized options.
+ *   - is_expanded: TRUE if the link has visible children within the current
+ *     menu tree.
+ *   - is_collapsed: TRUE if the link has children within the current menu tree
+ *     that are not currently visible.
+ *   - in_active_trail: TRUE if the link is in the active trail.
+ */
+#}
+{% import _self as menus %}
+
+{#
+  We call a macro which calls itself to render the full tree.
+  @see https://twig.symfony.com/doc/1.x/tags/macro.html
+#}
+{{ menus.menu_links(items, attributes, 0) }}
+
+{% macro menu_links(items, attributes, menu_level) %}
+  {% import _self as menus %}
+  {% if items %}
+    {% if menu_level == 0 %}
+      <ul{{ attributes.addClass('menu') }}>
+    {% else %}
+      <ul class="menu">
+    {% endif %}
+    {% for item in items %}
+      {%
+        set classes = [
+        'menu-item',
+        item.is_expanded ? 'menu-item--expanded',
+        item.is_collapsed ? 'menu-item--collapsed',
+        item.in_active_trail ? 'menu-item--active-trail',
+      ]
+      %}
+      <li{{ item.attributes.addClass(classes) }}>
+        <a href="{{ item.url }}">
+          <span class="visually-hidden">{{ item.title }}</span>
+          {% if 'facebook' in item.title|lower %}
+            <svg aria-hidden="true" class="icon icon--facebook icon--facebook-dims"><use xlink:href="#facebook"></use></svg>
+          {% elseif 'X' in item.title %}
+            <svg aria-hidden="true" class="icon icon--x icon--x-dims"><use xlink:href="#x"></use></svg>
+          {% elseif 'instagram' in item.title|lower %}
+            <svg aria-hidden="true" class="icon icon--instagram icon--instagram-dims"><use xlink:href="#instagram"></use></svg>
+          {% elseif 'linkedin' in item.title|lower %}
+            <svg aria-hidden="true" class="icon icon--linkedin icon--linkedin-dims"><use xlink:href="#linkedin"></use></svg>
+          {% elseif 'tiktok' in item.title|lower %}
+            <svg aria-hidden="true" class="icon icon--tiktok icon--tiktok-dims"><use xlink:href="#tiktok"></use></svg>
+          {% elseif 'bluesky' in item.title|lower %}
+            <svg aria-hidden="true" class="icon icon--bluesky icon--bluesky-dims"><use xlink:href="#bluesky"></use></svg>
+          {% elseif 'threads' in item.title|lower %}
+            <svg aria-hidden="true" class="icon icon--threads icon--threads-dims"><use xlink:href="#threads"></use></svg>
+          {% elseif 'youtube' in item.title|lower %}
+            <svg aria-hidden="true" class="icon icon--youtube icon--youtube-dims"><use xlink:href="#youtube"></use></svg>
+          {% elseif 'rss' in item.title|lower %}
+            <svg aria-hidden="true" class="icon icon--rss icon--rss-dims"><use xlink:href="#rss"></use></svg>
+          {% endif %}
+        </a>
+
+        {% if item.below %}
+          {{ menus.menu_links(item.below, attributes, menu_level + 1) }}
+        {% endif %}
+      </li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+{% endmacro %}
