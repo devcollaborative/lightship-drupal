@@ -9,8 +9,9 @@
  * Implements template_preprocess_HOOK() for the HTML template.
  */
 function lightship_preprocess_html(&$variables) {
-  // Add node id and type as a class.
   $request = \Drupal::request();
+
+  // Add node id and type as a class.
   $node = ($request->attributes->get('_route') == 'entity.node.canonical'
             ? $request->attributes->get('node')
             : NULL
@@ -18,6 +19,16 @@ function lightship_preprocess_html(&$variables) {
   if ($node) {
     $variables['attributes']['class'][] = 'page-node-' . $node->id();
     $variables['attributes']['class'][] = 'page-node-type-' . $node->bundle();
+  }
+
+  // Add term id and type as a class.
+  $term = ($request->attributes->get('_route') == 'entity.taxonomy_term.canonical'
+            ? $request->attributes->get('taxonomy_term')
+            : NULL
+          );
+  if ($term) {
+    $variables['attributes']['class'][] = 'page-taxonomy-term-' . $term->id();
+    $variables['attributes']['class'][] = 'page-taxonomy-term-type-' . $term->bundle();
   }
 }
 
