@@ -42,3 +42,14 @@ function lightship_preprocess_node(&$variables) {
   $variables['attributes']['class'][] = "node--type--$type";
   $variables['attributes']['class'][] = "node--view-mode--$view_mode";
 }
+
+/**
+ * Implements template_preprocess_block().
+ */
+function arclight24_preprocess_block(&$variables) {
+  // Add field name as class to block wrapper.
+  if (isset($variables['elements']['content'][0]['#field_name'])) {
+    $field_name = \Drupal\Component\Utility\Html::getClass($variables['elements']['content'][0]['#field_name']);
+    $variables['attributes']['class'][] = 'block-field--name-' . $field_name;
+  }
+}
