@@ -10,11 +10,6 @@ body {
   margin: var(--page-header-margin) auto var(--page-footer-margin) auto;
   padding-left: $page-margin;
   padding-right: $page-margin;
-  outline: $debug-orange;
-}
-
-.region {
-  outline: $debug-blue;
 }
 
 .region-content,

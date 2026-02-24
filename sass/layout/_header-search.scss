@@ -1,0 +1,56 @@
+@use "../abstracts" as *;
+
+.search-disclosure {
+  .search-disclosure__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: rem-calc(12);
+    height: 100%;
+    padding: 0 rem-calc(16);
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .search-disclosure__content {
+    width: 100%;
+    max-width: 100%;
+    left: 0;
+    z-index: 10;
+    margin-top: rem-calc(16);
+    background-color: #afafaf;
+  }
+
+  form {
+    position: relative; // to position submit button
+    margin: rem-calc(16) auto;
+    max-width: 600px;
+
+    .form-item {
+      display: flex;
+      gap: rem-calc(20);
+      align-items: center;
+    }
+
+    input {
+      flex-grow: 1;
+    }
+  }
+
+  .form-submit {
+    position: absolute;
+    width: 42px;
+    height: 100%;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    background-image: url(../sprite/svg/search.svg);
+    background-repeat: no-repeat;
+    background-size: 17px;
+    background-position: center;
+    border: 0;
+    background-color: transparent;
+    font-size: 0;
+    padding: 0;
+  }
+}

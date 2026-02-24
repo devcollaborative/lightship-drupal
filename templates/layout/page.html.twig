@@ -42,43 +42,77 @@
  */
 #}
 
+{% set leaderboard = page.leaderboard|render %}
+{% set header = page.header|render %}
+{% set breadcrumb = page.breadcrumb|render %}
+{% set highlighted = page.highlighted|render %}
+{% set help = page.help|render %}
+{% set content = page.content|render %}
+{% set footer = page.footer|render %}
+
 <header class="site-header">
-  {% if page.leaderboard|render %}
+  {% if leaderboard is real_content %}
     <div class="site-leaderboard">
       {{ page.leaderboard }}
     </div>
   {% endif %}
 
-  {{ page.header }}
+  <div class="site-header__top">
+    <div class="site-header__inner">
+      <nav class="mobile-menu__wrapper" aria-label="{{ 'Main'|t }}">
+        {% embed 'lightship:disclosure-element' with { class: 'mobile-menu-disclosure' } %}
+            {% block button %}
+              <div class="menu-closed">
+                <svg class="icon icon--menu icon--menu-dims" aria-hidden="true"><use xlink:href="#menu"></use></svg> Menu
+              </div>
+
+              <div class="menu-open">
+                <svg class="icon icon--menu-close icon--menu-close-dims" aria-hidden="true"><use xlink:href="#menu-close"></use></svg> Close
+              </div>
+            {% endblock %}
+
+            {% block content %}
+              {{ page.header.lightship_mobile_menu }}
+            {% endblock %}
+        {% endembed %}
+      </nav>
+
+      {% embed 'lightship:disclosure-element' with { class: 'search-disclosure', popover: true } %}
+        {% block button %}
+          <span class="label">{{ "Search"|t }}</span>
+          <svg class="icon icon--search icon--search-dims" aria-hidden="true"><use xlink:href="#search"></use></svg>
+        {% endblock %}
+
+        {% block content %}
+          {{ page.header.lightship_search }}
+        {% endblock %}
+      {% endembed %}
+
+      {{ page.header.lightship_global_nav }}
+    </div>
+  </div>
+
+  <div class="site-header__main">
+    <div class="site-header__inner">
+      {{ page.header.lightship_site_branding }}
+      {{ page.header.lightship_main_nav }}
+    </div>
+  </div>
 </header>
 
-{% if page.main_menu or page.secondary_menu %}
-  <nav class="site-navigation">
-    {{ page.main_menu }}
-    {{ page.secondary_menu }}
-  </nav>
-{% endif %}
-
 <main id="content" class="site-main">
-  {% if page.hero|render %}
-    <div id="hero">
-      {{ page.hero }}
-    </div>
-  {% endif %}
-
   <a id="main-content" tabindex="-1"></a>{# link is in html.html.twig #}
-
-  {{ page.breadcrumb }}
-
-  {{ page.highlighted }}
-
-  {{ page.help }}
-
-  {{ page.content }}
+  {{ breadcrumb }}
+  {{ highlighted }}
+  {{ content }}
 </main>
 
-{% if page.footer %}
+{% if footer %}
   <footer class="site-footer">
-      {{ page.footer }}
+    {{ page.footer }}
+
+    <div class="site-footer__copyright">
+      <p>© {{ "Copyright"|t }} {{ "now"|date('Y') }} {{ drupal_config('system.site', 'name') }}</p>
+    </div>
   </footer>
 {% endif %}

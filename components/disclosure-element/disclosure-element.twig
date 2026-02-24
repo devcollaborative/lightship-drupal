@@ -1,0 +1,45 @@
+{#
+/**
+ * @file
+ * Default theme implementation to display a Dislcosure Element component.
+ *
+ * Available variables:
+ * @todo
+ *
+ * @ingroup themeable
+ */
+#}
+
+{% set id = ('disclosure-element-' ~ random(9999))|clean_unique_id %}
+
+{% set element_attributes = create_attribute()
+    .addClass(['disclosure-element', class|clean_class])
+%}
+
+{% set button_attributes = create_attribute()
+    .addClass(['disclosure-element__button', class ? class|clean_class ~ '__button'])
+    .setAttribute('aria-expanded', expanded|default(false) ? 'true' : 'false')
+%}
+
+{% if hover %}
+  {% set button_attributes = button_attributes.setAttribute('data-hover', '') %}
+{% endif %}
+
+{% if popover is not defined or popover %}
+  {% set button_attributes = button_attributes.setAttribute('data-popover', '') %}
+{% endif %}
+
+{% set content_attributes = create_attribute()
+    .setAttribute('id', id)
+    .addClass(['disclosure-element__content', class ? class|clean_class ~ '__content'])
+%}
+
+<span{{ element_attributes }}>
+  <button{{ button_attributes }}>
+    {% block button %}{% endblock %}
+  </button>
+
+  <span{{ content_attributes }}>
+    {% block content %}{% endblock %}
+  </span>
+</span>

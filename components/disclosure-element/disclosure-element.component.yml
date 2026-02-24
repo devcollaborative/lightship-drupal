@@ -1,0 +1,40 @@
+name: Disclosure Element
+status: experimental
+group: lightship
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+dependencies:
+  - core/drupal
+  - core/once
+
+js:
+  disclosure-element.js: { attributes: { type: module } }
+
+css:
+  disclosure-element.css: {}
+
+slots:
+  button:
+    title: Button
+    description: The inner HTML for the button (will be wrapped in a <button>).
+  content:
+    title: Content
+    description: The content that should be shown when the disclosure element is open.
+
+props:
+  type: object
+  properties:
+    class:
+      type: string
+      description: Custom class for element.
+    expanded:
+      type: boolean
+      default: false
+      description: Initial expanded state.
+    hover:
+      type: boolean
+      default: false
+      description: If the disclosure element should open on hover.
+    popover:
+      type: boolean
+      default: true
+      description: A popover covers other content and closes on click or focus outside.

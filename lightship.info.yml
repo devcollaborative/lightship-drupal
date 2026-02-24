@@ -14,7 +14,6 @@ ckeditor5-stylesheets:
 regions:
   leaderboard: Leaderboard
   header: Header
-  hero: Hero
   highlighted: Highlighted
   help: Help
   breadcrumb: Breadcrumb

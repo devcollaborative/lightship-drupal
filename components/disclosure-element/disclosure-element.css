@@ -1,0 +1,29 @@
+.disclosure-element {
+  display: block;
+}
+
+.disclosure-element__button {
+  border: 0;
+  background-color: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.disclosure-element__button[aria-expanded="false"] + .disclosure-element__content {
+  display: none;
+}
+
+.disclosure-element__button[data-popover] + .disclosure-element__content--right {
+  right: 0;
+  left: unset;
+}
+
+.disclosure-element__button[data-popover][aria-expanded="true"] {
+  position: relative;
+}
+
+:where(.disclosure-element__button[data-popover][aria-expanded="true"] + .disclosure-element__content) {
+  position: absolute;
+  display: block;
+  max-width: 300px;
+}

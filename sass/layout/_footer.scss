@@ -2,13 +2,24 @@
 @use "../abstracts" as *;
 
 .site-footer {
+  padding: rem-calc(20) $page-margin;
   background-color: #eaeaea;
-  padding-left: $page-margin;
-  padding-right: $page-margin;
 
   .region {
+    display: flex;
+    gap: rem-calc(20);
     max-width: $page-width-wide;
     margin-left: auto;
     margin-right: auto;
+  }
+
+  .site-footer__copyright {
+    max-width: $page-width-wide;
+    margin-left: auto;
+    margin-right: auto;
+    border-top: 1px solid #afafaf;
+    padding-top: rem-calc(20);
+    margin-top: rem-calc(20);
+    font-size: rem-calc(16);
   }
 }
