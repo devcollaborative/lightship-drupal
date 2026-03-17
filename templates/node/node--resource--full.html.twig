@@ -1,0 +1,27 @@
+<article{{ attributes }}>
+  <h1 class="resource__title">{{ node.label }}</h1>
+
+  {% if content.field_resource_type %}
+    <div class="resource__type">
+      {{ content.field_resource_type }}
+    </div>
+  {% endif %}
+
+  {% if content.field_url %}
+    <div class="resource__link">
+      {{ content.field_url }}
+    </div>
+  {% endif %}
+
+  {% if content.field_featured_image %}
+    <div class="resource__image">{{ content.field_featured_image }}</div>
+  {% endif %}
+
+  {{ content.body }}
+
+  {% if node.field_files is not empty %}
+    <div class="resource__files">
+      {{ content.field_files }}
+    </div>
+  {% endif %}
+</article>

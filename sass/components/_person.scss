@@ -1,0 +1,98 @@
+@use '../abstracts' as *;
+
+.person__type {
+  @include badge;
+}
+
+.person__image {
+  max-width: 240px;
+  border-radius: 50%;
+  overflow: hidden;
+
+  img {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+// Person Listing
+// ───────────────────────────────────────────────────────
+.view-content:has(.node--type--person.node--view-mode--card) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: var(--sp-6);
+}
+
+// Person Card
+// ───────────────────────────────────────────────────────
+.node--type--person.node--view-mode--card {
+  @include block-link;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  text-align: center;
+
+  .person__image {
+    order: -1; // Move image above title
+    margin-bottom: var(--sp-2);
+  }
+
+  .person__name {
+    @include teaser-heading-link;
+    margin-bottom: 0;
+  }
+
+  .person__title {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+}
+
+// Person Full Page
+// ───────────────────────────────────────────────────────
+.node--type--person.node--view-mode--full {
+  .person__header {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--sp-6) var(--sp-12);
+    align-items: center;
+    margin-bottom: var(--sp-8);
+
+    @media (min-width: $tablet) {
+      grid-template-columns: 240px 1fr;
+    }
+  }
+
+  .person__image {
+    max-width: 240px;
+    border-radius: 50%;
+    overflow: hidden;
+
+    img {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  .person__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .person__name {
+    margin: 0;
+  }
+
+  .person__job-title {
+    font-size: var(--text-md);
+    color: var(--color-text-muted);
+  }
+}

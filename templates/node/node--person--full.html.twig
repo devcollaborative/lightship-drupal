@@ -1,0 +1,25 @@
+<article{{ attributes }}>
+  <div class="person__header">
+    {% if content.field_featured_image %}
+      <div class="person__image">
+        {{ content.field_featured_image }}
+      </div>
+    {% endif %}
+
+    <div class="person__intro">
+      <h1 class="person__name">{{ node.label }}</h1>
+
+      {% if node.field_job_title.value %}
+        <p class="person__job-title">{{ node.field_job_title.value }}</p>
+      {% endif %}
+
+      {% if content.field_person_type %}
+        <div class="person__type">{{ content.field_person_type }}</div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if content.body %}
+    <div class="person__bio">{{ content.body }}</div>
+  {% endif %}
+</article>

@@ -23,3 +23,35 @@ $page-margin: rem-calc(20);
 
 // Spacing values - rems are ideal to use
 $vertical-spacing: rem-calc(16);
+
+
+:root {
+  // Typography
+  --font-heading: 'Libre Franklin', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+
+  --text-xs:   0.75rem;  // 12px
+  --text-sm:   0.875rem; // 14px
+  --text-base: 1rem;     // 16px
+  --text-md:   1.125rem; // 18px
+  --text-lg:   1.375rem; // 22px
+  --text-xl:   1.75rem;  // 28px
+  --text-2xl:  2.25rem;  // 36px
+  --text-3xl:  2.75rem;  // 44px
+
+  // Spacing
+  --sp-1:  0.25rem; // 4px
+  --sp-2:  0.5rem;  // 8px
+  --sp-3:  0.75rem; // 12px
+  --sp-4:  1rem;    // 16px
+  --sp-6:  1.5rem;  // 24px
+  --sp-8:  2rem;    // 32px
+  --sp-10: 2.5rem;  // 40px
+  --sp-12: 3rem;    // 48px
+  --sp-16: 4rem;    // 64px
+
+  // Misc
+  --radius:     6px;
+  --border:     1px solid var(--color-border);
+  --transition: 150ms ease;
+}

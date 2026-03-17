@@ -1,0 +1,35 @@
+<article{{ attributes }}>
+  {% if content.field_featured_image %}
+    <div class="article__image">
+      {{ content.field_featured_image }}
+    </div>
+  {% endif %}
+
+  <div class="article__body">
+    {% if node.field_article_type.value %}
+      <div class="article__tag">{{ node.field_article_type.value }}</div>
+    {% endif %}
+
+    <h2 class="article__title">
+      <a href="{{ url }}">{{ node.label }}</a>
+    </h2>
+
+    <div class="article__meta">
+      {% if node.field_authors is not empty %}
+        <div>
+          By
+          {% for author in node.field_authors %}
+            {{ author.entity.label }}{{ not loop.last ? ', ' }}
+          {% endfor %}
+        </div>
+      {% endif %}
+      <div>{{ node.createdtime|date('F j, Y') }}</div>
+    </div>
+
+    {% if content.field_teaser_text %}
+      <div class="article__excerpt">
+        {{ content.field_teaser_text }}
+      </div>
+    {% endif %}
+  </div>
+</article>

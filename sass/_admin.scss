@@ -18,7 +18,7 @@ body[data-gin-accent] .site-main {
   width: 100vw;
   margin-bottom: var(--page-header-margin);
   padding: $page-margin;
-  background-color: #f4f4f4;
+  background-color: var(--color-surface);
   transform: translateX(-50%);
 
   .block {
@@ -36,7 +36,7 @@ body[data-gin-accent] .site-main {
     gap: 1em;
 
     a {
-      color: $black;
+      color: var(--color-text);
       text-decoration: none;
 
       &:hover, &:active, &:focus {
@@ -54,7 +54,7 @@ body[data-gin-accent] .site-main {
 }
 
 div[data-drupal-messages] {
-  background-color: #eaeaea;
+  background-color: var(--color-chrome);
   padding: 1em;
   margin: 2em 0;
 }

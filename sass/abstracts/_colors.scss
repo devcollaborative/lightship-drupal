@@ -2,3 +2,20 @@
 
 $black: #000;
 $white: #fff;
+
+:root {
+  --color-primary: #0F3F4D;
+  --color-secondary: #F06E40;
+  --color-accent: #1a5276;
+  --color-accent-bg: #eaf0f6;
+
+  --color-bg: #{$white};
+  --color-surface: #F3F3F3;
+  --color-chrome: #eaeaea;  // Header, footer backgrounds
+  --color-border: #c7c7c7;
+
+  --color-text: rgb(71, 68, 66);
+  --color-text-muted: rgb(107, 107, 107);
+  --color-link: var(--color-primary);
+  --color-focus: var(--color-secondary);
+}

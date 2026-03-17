@@ -1,0 +1,11 @@
+<article{{ attributes }}>
+  <h1>{{ node.label }}</h1>
+
+  {% if content.field_featured_image %}
+    <div class="page__image">
+      {{ content.field_featured_image }}
+    </div>
+  {% endif %}
+
+  {{ content.body }}
+</article>

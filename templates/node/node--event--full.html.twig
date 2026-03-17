@@ -1,0 +1,47 @@
+<article{{ attributes }}>
+  <h1 class="event__title">{{ node.label }}</h1>
+
+  {% if content.field_type_list %}
+    <div class="event__type">
+      {{ content.field_type_list }}
+    </div>
+  {% endif %}
+
+  <div class="event__meta">
+    {% if content.field_date %}
+      <div class="event__date">
+        {{ content.field_date }}
+      </div>
+    {% endif %}
+
+    {% if node.field_location.value %}
+      <div class="event__location">
+        {{ node.field_location.value }}
+      </div>
+    {% endif %}
+  </div>
+
+  {% if content.field_url %}
+    <div class="event__link">
+      {{ content.field_url }}
+    </div>
+  {% endif %}
+
+  {% if content.field_featured_image %}
+    <div class="event__image">
+      {{ content.field_featured_image }}
+    </div>
+  {% endif %}
+
+  {% if content.body %}
+    <div class="event__body">
+      {{ content.body }}
+    </div>
+  {% endif %}
+
+  {% if node.field_files is not empty %}
+    <div class="event__files">
+      {{ content.field_files }}
+    </div>
+  {% endif %}
+</article>

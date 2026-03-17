@@ -2,7 +2,17 @@
 @use "../abstracts" as *;
 
 // Headers
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0;
+  margin-bottom: .5em;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-primary);
+}
+
 h1 {
+  font-size: clamp(var(--text-lg), 5vw, var(--text-3xl));
 }
 
 h2 {
@@ -11,13 +21,16 @@ h2 {
 h3 {
 }
 
-h4 {
+h4, h5, h6 {
 }
 
-h5 {
-}
+a {
+  text-decoration: underline;
+  color: var(--color-link);
 
-h6 {
+  &:hover, &:focus, &:active {
+    color: var(--color-focus);
+  }
 }
 
 pre {

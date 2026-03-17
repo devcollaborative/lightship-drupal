@@ -1,0 +1,34 @@
+<article{{ attributes }}>
+  {% if node.field_date.value %}
+    <div class="event-date-badge">
+      <span class="event-date-badge__month">{{ node.field_date.value|date('M') }}</span>
+      <span class="event-date-badge__day">{{ node.field_date.value|date('j') }}</span>
+    </div>
+  {% endif %}
+
+  <div class="event-teaser__body">
+    <h2 class="event-teaser__title">
+      <a href="{{ url }}">{{ node.label }}</a>
+    </h2>
+
+    <div class="event__meta">
+      {% if content.field_date %}
+        <div class="event__date">{{ content.field_date }}</div>
+      {% endif %}
+
+      {% if node.field_location.value %}
+        <div class="event__location">{{ node.field_location.value }}</div>
+      {% endif %}
+    </div>
+
+    {% if content.field_teaser_text %}
+      <div class="event__excerpt">{{ content.field_teaser_text }}</div>
+    {% endif %}
+
+    {% if content.field_type_list %}
+      <div class="event__type">
+        {{ content.field_type_list }}
+      </div>
+    {% endif %}
+  </div>
+</article>

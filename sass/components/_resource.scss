@@ -1,0 +1,74 @@
+@use '../abstracts' as *;
+
+// Resource Shared styles
+// ───────────────────────────────────────────────────────
+.resource__type {
+  @include badge;
+  order: -1; // Move before title
+}
+
+// Resource Teaser
+// ───────────────────────────────────────────────────────
+.node--type--resource.node--view-mode--teaser {
+  @include block-link;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block: var(--sp-6);
+  border-top: var(--border);
+
+  .views-row:last-child & {
+    border-bottom: var(--border);
+  }
+
+  .resource__title {
+    @include teaser-heading-link;
+  }
+
+  .resource__excerpt {
+    @include teaser-excerpt;
+  }
+
+  .resource__type {
+    @include badge;
+    margin-bottom: var(--sp-2);
+    order: -1;
+  }
+}
+
+// Resource Full Page
+// ───────────────────────────────────────────────────────
+.node--type--resource.node--view-mode--full {
+  .resource__type {
+    margin-top: var(--sp-2);
+  }
+
+  .resource__title {
+    margin-bottom: 0;
+  }
+
+  .resource__link a {
+    @include button;
+  }
+
+  .resource__image {
+    margin-bottom: var(--sp-6);
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+    }
+  }
+
+  .resource__files {
+    padding-top: var(--sp-4);
+    margin-top: var(--sp-8);
+    border-top: var(--border);
+
+    .field__item {
+      font-size: var(--text-sm);
+    }
+  }
+}

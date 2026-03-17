@@ -1,0 +1,28 @@
+<article{{ attributes }}>
+  <div class="article__header">
+    {% if node.field_article_type.value %}
+      <div class="article__type">{{ node.field_article_type.value }}</div>
+    {% endif %}
+
+    <h1 class="article__title">{{ node.label }}</h1>
+
+    <div class="article__meta">
+      By
+      {% if node.field_authors is not empty %}
+        {% for author in node.field_authors %}
+          {{ author.entity.label }}{{ not loop.last ? ', ' }}
+        {% endfor %}
+      {% endif %}
+
+      <div class="article__meta-item">Published on {{ node.createdtime|date('F j, Y') }}</div>
+    </div>
+  </div>
+
+  {% if content.field_featured_image %}
+    <div class="article__image">
+      {{ content.field_featured_image }}
+    </div>
+  {% endif %}
+
+  {{ content.body }}
+</article>

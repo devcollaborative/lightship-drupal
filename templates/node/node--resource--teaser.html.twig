@@ -1,0 +1,13 @@
+<article{{ attributes }}>
+  <h2 class="resource__title">
+    <a href="{{ url }}">{{ node.label }}</a>
+  </h2>
+
+  {% if content.field_teaser_text %}
+    <div class="resource__excerpt">{{ content.field_teaser_text }}</div>
+  {% endif %}
+
+  {% if content.field_resource_type %}
+    <div class="resource__type">{{ content.field_resource_type }}</div>
+  {% endif %}
+</article>

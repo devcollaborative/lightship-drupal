@@ -5,17 +5,17 @@
 $menu-bp: $desktop;
 
 .site-header {
-  background-color: #eaeaea;
+  background-color: var(--color-chrome);
   padding: rem-calc(20) $page-margin;
 
   a {
-    color: #000;
+    color: var(--color-text);
     text-decoration: none;
 
     &:hover,
     &:focus,
     &:active {
-      color: blue;
+      color: var(--color-primary);
       text-decoration: underline;
     }
   }
@@ -124,7 +124,7 @@ $menu-bp: $desktop;
       width: 100%;
       min-width: rem-calc(330);
       padding: 0 rem-calc(16);
-      background-color: #F3F3F3;
+      background-color: var(--color-surface);
     }
 
     .menu__submenu-item-link {
@@ -179,7 +179,7 @@ $menu-bp: $desktop;
     width: 100%;
     max-width: 100%;
     max-height: calc(100vh - 50px);
-    background-color: #F3F3F3;
+    background-color: var(--color-surface);
     box-shadow: 0 6px 11px 3px rgba(0,0,0,.38);
     overflow-y: auto;
     z-index: 10;
@@ -202,7 +202,7 @@ $menu-bp: $desktop;
     }
 
     .menu__item--level-1 {
-      border-bottom: 1px solid #8a8a8a;
+      border-bottom: var(--border);
     }
 
     .menu__item-link--level-1 {

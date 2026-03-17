@@ -1,0 +1,130 @@
+@use '../abstracts/mixins' as *;
+
+// Event Shared styles
+// ───────────────────────────────────────────────────────
+.event__type {
+  @include badge;
+  order: -1; // Move before title
+}
+
+.event__meta {
+  @include teaser-meta;
+}
+
+// Event Date Badge
+// ───────────────────────────────────────────────────────
+// Month/day badge used in the event teaser
+
+.event-date-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--color-accent-bg);
+  border-radius: var(--radius);
+  padding: var(--sp-2) var(--sp-3);
+  min-width: 90px;
+  text-align: center;
+  flex-shrink: 0;
+  align-self: flex-start;
+
+  .event-date-badge__month {
+    font-size: var(--text-xs);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+  }
+
+  .event-date-badge__day {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--color-text);
+  }
+}
+
+
+// Event Teaser
+// ───────────────────────────────────────────────────────
+// Horizontal row layout with date badge.
+
+.node--type--event.node--view-mode--teaser {
+  display: flex;
+  gap: var(--sp-6);
+  padding-block: var(--sp-6);
+  border-top: var(--border);
+
+  .views-row:first-child & {
+    border-top: 0;
+  }
+}
+
+.event-teaser__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-2);
+}
+
+.event-teaser__type {
+  @include badge;
+}
+
+.event-teaser__title {
+  @include teaser-heading-link;
+  margin: 0;
+}
+
+.event-teaser__excerpt {
+  @include teaser-excerpt;
+}
+
+// Event Full Page
+// ───────────────────────────────────────────────────────
+.node--type--event.node--view-mode--full {
+  .event__type {
+    margin-top: var(--sp-2);
+  }
+
+  .event__title {
+    margin-bottom: 0;
+  }
+
+  .event__meta {
+    gap: var(--sp-3) var(--sp-6);
+    align-items: center;
+    margin-top: var(--sp-2);
+    margin-bottom: var(--sp-4);
+  }
+
+  .event__link {
+    margin-bottom: var(--sp-6);
+
+    a {
+      @include button;
+    }
+  }
+
+  .event__image {
+    margin-bottom: var(--sp-6);
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+    }
+  }
+
+  .event__files {
+    padding-top: var(--sp-4);
+    margin-top: var(--sp-8);
+    border-top: var(--border);
+
+    .field__item {
+      font-size: var(--text-sm);
+    }
+  }
+}

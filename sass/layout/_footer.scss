@@ -2,24 +2,65 @@
 @use "../abstracts" as *;
 
 .site-footer {
-  padding: rem-calc(20) $page-margin;
-  background-color: #eaeaea;
+  padding: var(--sp-10) $page-margin var(--sp-6);
+  background-color: var(--color-chrome);
+
+  a {
+    color: var(--color-text);
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      color: var(--color-primary);
+      text-decoration: underline;
+    }
+  }
 
   .region {
     display: flex;
-    gap: rem-calc(20);
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--sp-4) var(--sp-8);
     max-width: $page-width-wide;
     margin-left: auto;
     margin-right: auto;
   }
 
+  // Contact info
+  .block-block-content {
+    font-size: var(--text-sm);
+  }
+
+  // Footer nav
+  .menu--footer {
+    margin-left: auto;
+
+    .menu {
+      flex-direction: column;
+      gap: var(--sp-1);
+      font-size: var(--text-sm);
+    }
+  }
+
+  // Social media icons
+  .menu--social-media {
+    .menu {
+      gap: var(--sp-3);
+    }
+
+    .icon {
+      display: block;
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+  }
+
   .site-footer__copyright {
     max-width: $page-width-wide;
-    margin-left: auto;
-    margin-right: auto;
-    border-top: 1px solid #afafaf;
-    padding-top: rem-calc(20);
-    margin-top: rem-calc(20);
-    font-size: rem-calc(16);
+    margin: var(--sp-6) auto 0;
+    border-top: var(--border);
+    padding-top: var(--sp-4);
+    font-size: var(--text-xs);
   }
 }
